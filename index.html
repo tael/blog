@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tael blog</title>
+<meta name="description" content="김태일의 기술 블로그">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --fg:#1f2328; --muted:#656d76; --faint:#8c959f; --line:#e4e7eb; --accent:#d6335a; }
+  * { box-sizing: border-box; }
+  body { margin:0; color:var(--fg); background:#fff;
+    font:17px/1.8 "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    word-break:keep-all; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:72px 28px 140px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:28px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:28px; margin:0; letter-spacing:-0.02em; font-weight:800; }
+  header a { color:var(--muted); font-size:14px; text-decoration:none; }
+  header a:hover { color:var(--fg); }
+  ul.posts { list-style:none; margin:0; padding:0; }
+  ul.posts li { padding:28px 0; border-bottom:1px solid var(--line); }
+  ul.posts a { color:inherit; text-decoration:none; }
+  ul.posts h2 { font-size:22px; line-height:1.4; margin:0 0 8px; letter-spacing:-0.015em; }
+  ul.posts a:hover h2 { color:var(--accent); }
+  ul.posts p { margin:0 0 8px; color:#3d444d; font-size:16px; }
+  .meta { font-size:13.5px; color:var(--faint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>tael blog</h1>
+  <a href="https://tael.github.io/">About</a>
+</header>
+<ul class="posts">
+  <li>
+    <a href="posts/agent-main-model-input/">
+      <h2>메인 모델 입력을 줄이는 에이전트 구조</h2>
+      <p>대출 심사 보조 챗봇을 예로 들어, 가장 비싼 메인 모델에 들어가는 입력을 줄이는 구조를 설명합니다.</p>
+      <div class="meta">2026-12-11 · 컨텍스트 설계 · 미들웨어 · 평가</div>
+    </a>
+  </li>
+</ul>
+</div>
+</body>
+</html>
