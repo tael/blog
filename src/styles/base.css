@@ -1,0 +1,12 @@
+:root {
+  --fg: #1f2328; --muted: #656d76; --faint: #8c959f; --line: #e4e7eb; --soft: #f6f8fa;
+  --accent: #d6335a; --blue: #2563c9;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--fg); background: #fff;
+  font: 17px/1.8 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 72px 28px 140px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }

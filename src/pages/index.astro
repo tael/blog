@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPublishedPosts, formatDate, postHref } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+<Base title="tael blog" description="김태일의 기술 블로그">
+<div class="wrap">
+<header>
+  <h1>tael blog</h1>
+  <a href="https://tael.github.io/">About</a>
+</header>
+<ul class="posts">
+  {posts.map((post) => (
+    <li>
+      <a href={postHref(post.id)}>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+        <div class="meta">{[formatDate(post.data.date), ...post.data.tags].join(' · ')}</div>
+      </a>
+    </li>
+  ))}
+</ul>
+</div>
+</Base>
+
+<style>
+  header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  header a { color: var(--muted); font-size: 14px; }
+  header a:hover { color: var(--fg); text-decoration: none; }
+  ul.posts { list-style: none; margin: 0; padding: 0; }
+  ul.posts li { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  ul.posts a { color: inherit; }
+  ul.posts a:hover { text-decoration: none; }
+  ul.posts h2 { font-size: 22px; line-height: 1.4; margin: 0 0 8px; letter-spacing: -0.015em; }
+  ul.posts a:hover h2 { color: var(--accent); }
+  ul.posts p { margin: 0 0 8px; color: #3d444d; font-size: 16px; }
+  .meta { font-size: 13.5px; color: var(--faint); }
+</style>
