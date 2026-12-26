@@ -4,6 +4,7 @@ https://tael.github.io/blog/ 의 소스. Astro 정적 빌드, GitHub Actions 로
 
 ## 글 쓰기
 
+- 문체와 구성 기준: [WRITING.md](WRITING.md)
 - 마크다운 글: `src/content/posts/<slug>.md` → `/blog/posts/<slug>/`
 - 단독 HTML 글: `public/posts/<slug>/index.html` 에 두고, 목록용으로 같은 slug 의 md 를 `static: true` 로 본문 없이 만든다
 - frontmatter: `title`, `description`, `date`, `tags`, `static`, `draft`
