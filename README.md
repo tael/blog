@@ -17,4 +17,15 @@ Astro 7 은 Node 22.23.4 이상이 필요하다.
     npm install
     npx astro dev        # Node 버전이 낮으면: npx -y -p node@24 node node_modules/astro/bin/astro.mjs dev
 
+## 글 검사
+
+[korean-clarity](https://github.com/tael/korean-clarity) CLI 로 AI 상투구와 번역체를 찾는다. 결과는 참고용이며 게시를 막지 않는다.
+
+    npm run lint:prose                                      # 모든 글
+    npm run lint:prose -- src/content/posts/<slug>.md       # 글 하나
+
+로컬에서는 옆 폴더의 `../korean-clarity` 빌드 결과를 쓴다. 다른 위치면 `KOREAN_CLARITY_DIR` 로 지정한다. PR 과 `main` push 에서는 `.github/workflows/prose.yml` 이 같은 검사를 실행해 해당 줄에 경고로 표시한다.
+
+## 배포
+
 `main` 에 push 하면 `.github/workflows/deploy.yml` 이 배포한다.

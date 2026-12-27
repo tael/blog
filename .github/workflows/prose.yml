@@ -1,0 +1,34 @@
+name: Prose lint
+
+# 지적은 경고로만 표시한다. 배포(deploy.yml)와 독립이라 글 게시를 막지 않는다.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: tael/korean-clarity
+          ref: cb1831bc554bc2f9842a3baad0ede5a07c92a911
+          path: .korean-clarity
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: .korean-clarity/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: .korean-clarity
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -F @korean-clarity/analyzer build
+      - run: npm run lint:prose
+        env:
+          KOREAN_CLARITY_DIR: .korean-clarity
