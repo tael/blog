@@ -24,7 +24,7 @@ Astro 7 은 Node 22.23.4 이상이 필요하다.
     npm run lint:prose                                      # 모든 글
     npm run lint:prose -- src/content/posts/<slug>.md       # 글 하나
 
-로컬에서는 옆 폴더의 `../korean-clarity` 빌드 결과를 쓴다. 다른 위치면 `KOREAN_CLARITY_DIR` 로 지정한다. PR 과 `main` push 에서는 `.github/workflows/prose.yml` 이 같은 검사를 실행해 해당 줄에 경고로 표시한다.
+로컬에서는 옆 폴더의 `../korean-clarity` 빌드 결과를 쓴다. 다른 위치면 `KOREAN_CLARITY_DIR` 로 지정한다. PR 과 `main` push 에서는 `.github/workflows/prose.yml` 이 바뀐 글만 검사해 해당 줄에 경고로 표시한다(GitHub 은 10개까지만 표시, 전체는 실행 로그에 있다).
 
 ## 배포
 
